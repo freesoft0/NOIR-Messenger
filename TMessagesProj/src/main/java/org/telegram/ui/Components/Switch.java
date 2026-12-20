@@ -489,7 +489,18 @@ public class Switch extends View {
                 r = 15;
             }
 
-            canvasToDraw.drawRoundRect(rectF, AndroidUtilities.dpf2(r), AndroidUtilities.dpf2(r), paint);
+            if (getUIState() == InterfaceSwitchUI.IOS.getValue()) {
+                int iosTrackOff = 0xFF39393D;
+                int iosTrackOn = it.octogram.android.noir.theme.NoirThemeDefaults.IOS_GREEN;
+                int ir = (int) (Color.red(iosTrackOff) + (Color.red(iosTrackOn) - Color.red(iosTrackOff)) * colorProgress);
+                int ig = (int) (Color.green(iosTrackOff) + (Color.green(iosTrackOn) - Color.green(iosTrackOff)) * colorProgress);
+                int ib = (int) (Color.blue(iosTrackOff) + (Color.blue(iosTrackOn) - Color.blue(iosTrackOff)) * colorProgress);
+                paint.setColor(Color.rgb(ir, ig, ib));
+                rectF.set(x - AndroidUtilities.dpf2(2), y - AndroidUtilities.dpf2(6), x + width + AndroidUtilities.dpf2(2), y + AndroidUtilities.dpf2(20));
+                canvasToDraw.drawRoundRect(rectF, AndroidUtilities.dpf2(13), AndroidUtilities.dpf2(13), paint);
+            } else {
+                canvasToDraw.drawRoundRect(rectF, AndroidUtilities.dpf2(r), AndroidUtilities.dpf2(r), paint);
+            }
 
             if (hasTransparentBg()) {
                 color1 = originalColor1;
@@ -515,7 +526,7 @@ public class Switch extends View {
                 canvasToDraw.drawCircle(tx, ty, AndroidUtilities.dpf2(10), paint);
             }
 
-            if (a == 0 && rippleDrawable != null) {
+            if (a == 0 && rippleDrawable != null && getUIState() != InterfaceSwitchUI.IOS.getValue()) {
                 rippleDrawable.setBounds(tx - AndroidUtilities.dp(18), ty - AndroidUtilities.dp(18), tx + AndroidUtilities.dp(18), ty + AndroidUtilities.dp(18));
                 rippleDrawable.draw(canvasToDraw);
             } else if (a == 1) {
@@ -562,12 +573,17 @@ public class Switch extends View {
 
             float circleSize = getCircleSize();
 
-            if (isUsingOneUI()) {
+            if (isUsingOneUI() || getUIState() == InterfaceSwitchUI.IOS.getValue()) {
                 paint.setColor(Color.WHITE);
                 paint2.setColor(Color.WHITE);
             }
 
-            if (isUsingSeparateView()) {
+            if (getUIState() == InterfaceSwitchUI.IOS.getValue()) {
+                float thumbCx = x + AndroidUtilities.dpf2(11) + (width - AndroidUtilities.dpf2(22)) * colorProgress;
+                paint.setShadowLayer(AndroidUtilities.dpf2(2), 0, AndroidUtilities.dpf2(1), 0x40000000);
+                canvasToDraw.drawCircle(thumbCx, ty, AndroidUtilities.dpf2(11), paint);
+                paint.clearShadowLayer();
+            } else if (isUsingSeparateView()) {
                 canvasToDraw.drawCircle(Utilities.clamp(tx, x + width + AndroidUtilities.dp(2), x + AndroidUtilities.dp(10)), ty, AndroidUtilities.dp(circleSize), paint);
             } else {
                 canvasToDraw.drawCircle(tx, ty, AndroidUtilities.dp(circleSize), paint);
@@ -608,11 +624,11 @@ public class Switch extends View {
                     canvasToDraw.drawLine(startX, startY, endX, endY, paint2);
 
                     startX = (int) AndroidUtilities.dpf2(7.5f) + tx;
-                    startY = (int) AndroidUtilities.dpf2(12.5f) + ty;
+                    int startYAlt = (int) AndroidUtilities.dpf2(12.5f) + ty;
                     endX = startX + AndroidUtilities.dp(7);
-                    endY = startY - AndroidUtilities.dp(7);
+                    endY = startYAlt - AndroidUtilities.dp(7);
 
-                    canvasToDraw.drawLine(startX, startY, endX, endY, paint2);
+                    canvasToDraw.drawLine(startX, startYAlt, endX, endY, paint2);
 
                     canvasToDraw.restore();
                 } else if (drawIconType == 2 || iconAnimator != null) {
@@ -634,7 +650,9 @@ public class Switch extends View {
     }
 
     private float getCircleSize() {
-        if (getUIState() == InterfaceSwitchUI.ONEUINEW.getValue()) {
+        if (getUIState() == InterfaceSwitchUI.IOS.getValue()) {
+            return 11;
+        } else if (getUIState() == InterfaceSwitchUI.ONEUINEW.getValue()) {
             return 9;
         } else if (getUIState() == InterfaceSwitchUI.GOOGLE.getValue() || getUIState() == InterfaceSwitchUI.GOOGLE_NEW.getValue()) {
             return 6 + 2 * progress;
@@ -646,7 +664,7 @@ public class Switch extends View {
     }
 
     private boolean isUsingSeparateView() {
-        return getUIState() == InterfaceSwitchUI.ONEUINEW.getValue() || getUIState() == InterfaceSwitchUI.GOOGLE.getValue() || getUIState() == InterfaceSwitchUI.GOOGLE_NEW.getValue();
+        return getUIState() == InterfaceSwitchUI.IOS.getValue() || getUIState() == InterfaceSwitchUI.ONEUINEW.getValue() || getUIState() == InterfaceSwitchUI.GOOGLE.getValue() || getUIState() == InterfaceSwitchUI.GOOGLE_NEW.getValue();
     }
 
     private boolean isUsingOneUI() {

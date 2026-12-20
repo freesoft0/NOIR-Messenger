@@ -1654,6 +1654,7 @@ public class ChatActivity extends BaseFragment implements
     private final static int id_chat_compose_panel = 1000;
 
     private final static int ai_features = 9995;
+    private final static int noir_ai_action = 9996;
 
     RecyclerListView.OnItemLongClickListenerExtended onItemLongClickListener = new RecyclerListView.OnItemLongClickListenerExtended() {
         @Override
@@ -4044,6 +4045,17 @@ public class ChatActivity extends BaseFragment implements
                         quickReplyShortcut = name;
                         avatarContainer.setTitle(name);
                     });
+                } else if (id == noir_ai_action) {
+                    it.octogram.android.noir.api.NoirAiModels.ChatContextSnapshot snapshot =
+                            it.octogram.android.noir.bridge.TelegramContextBridge.buildContextSnapshot(
+                                    currentAccount,
+                                    dialog_id,
+                                    currentChat,
+                                    currentUser,
+                                    messages,
+                                    it.octogram.android.noir.config.NoirConfig.getContextMessageLimit()
+                            );
+                    it.octogram.android.noir.ui.NoirAiBottomSheet.show(ChatActivity.this, snapshot);
                 } else if (id == chat_menu_attach) {
                     ActionBarMenuSubItem attach = new ActionBarMenuSubItem(context, false, true, true, getResourceProvider());
                     attach.setTextAndIcon(LocaleController.getString(R.string.AttachMenu), R.drawable.input_attach);
@@ -4425,6 +4437,10 @@ public class ChatActivity extends BaseFragment implements
             TLRPC.UserFull userFull = null;
             if (currentUser != null) {
                 userFull = getMessagesController().getUserFull(currentUser.id);
+            }
+            if (it.octogram.android.noir.config.NoirConfig.isAiEnabled() && it.octogram.android.noir.config.NoirConfig.isShowAiButtonInChat()) {
+                ActionBarMenuItem noirAiItem = menu.addItem(noir_ai_action, R.drawable.aifeatures_solar, themeDelegate);
+                noirAiItem.setContentDescription("NOIR AI");
             }
             headerItem = menu.addItem(chat_menu_options, R.drawable.ic_ab_other, themeDelegate);
             headerItem.setContentDescription(LocaleController.getString(R.string.AccDescrMoreOptions));

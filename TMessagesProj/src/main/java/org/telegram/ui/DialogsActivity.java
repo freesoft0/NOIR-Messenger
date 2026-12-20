@@ -3165,6 +3165,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             downloadsItem.setContentDescription(getString(R.string.DownloadsTabs));
             downloadsItem.setVisibility(View.GONE);
 
+            if (!onlySelect && folderId == 0 && it.octogram.android.noir.config.NoirConfig.isAiEnabled() && it.octogram.android.noir.config.NoirConfig.isShowAiButtonInDialogs()) {
+                ActionBarMenuItem noirAiItem = menu.addItem(99, R.drawable.aifeatures_solar);
+                noirAiItem.setContentDescription("NOIR AI");
+            }
+
             updatePasscodeButton();
             updateProxyButton(false, false);
         }
@@ -3905,6 +3910,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 } else if (id == 3) {
                     showSearch(true, true, true);
                     actionBar.openSearchField(true);
+                } else if (id == 99) {
+                    it.octogram.android.noir.ui.NoirAiBottomSheet.show(DialogsActivity.this, null);
                 } else if (id == 5) {
                     presentFragment(new ArchiveSettingsActivity());
                 } else if (id == 6) {
@@ -5638,6 +5645,45 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         rightSlidingDialogContainer.setOpenProgress(0f);
         contentView.addView(rightSlidingDialogContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         contentView.addView(dialogStoriesCell, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, DialogStoriesCell.HEIGHT_IN_DP));
+        if (!onlySelect && folderId == 0 && !isHiddenChats() && it.octogram.android.noir.config.NoirConfig.isIosBottomTabBarEnabled()) {
+            it.octogram.android.noir.ui.NoirIosTabBar noirTabBar = new it.octogram.android.noir.ui.NoirIosTabBar(
+                    context,
+                    it.octogram.android.noir.ui.NoirIosTabBar.Tab.CHATS,
+                    tab -> {
+                        if (tab == it.octogram.android.noir.ui.NoirIosTabBar.Tab.CONTACTS) {
+                            Bundle args = new Bundle();
+                            args.putBoolean("destroyAfterSelect", false);
+                            presentFragment(new ContactsActivity(args));
+                        } else if (tab == it.octogram.android.noir.ui.NoirIosTabBar.Tab.CALLS) {
+                            presentFragment(new CallLogActivity());
+                        } else if (tab == it.octogram.android.noir.ui.NoirIosTabBar.Tab.NOIR_AI) {
+                            it.octogram.android.noir.ui.NoirAiBottomSheet.show(DialogsActivity.this, null);
+                        } else if (tab == it.octogram.android.noir.ui.NoirIosTabBar.Tab.SETTINGS) {
+                            Bundle args = new Bundle();
+                            args.putLong("user_id", UserConfig.getInstance(currentAccount).clientUserId);
+                            presentFragment(new ProfileActivity(args));
+                        }
+                    }
+            );
+            int baseBottomMargin = 12;
+            android.widget.FrameLayout.LayoutParams tabLp = LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 60, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 14, 0, 14, baseBottomMargin);
+            contentView.addView(noirTabBar, tabLp);
+            androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(noirTabBar, (v, insets) -> {
+                androidx.core.graphics.Insets sysBars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars());
+                android.widget.FrameLayout.LayoutParams lp = (android.widget.FrameLayout.LayoutParams) v.getLayoutParams();
+                lp.bottomMargin = dp(baseBottomMargin) + sysBars.bottom;
+                v.setLayoutParams(lp);
+                return insets;
+            });
+            if (floatingButtonContainer != null && floatingButtonContainer.getLayoutParams() instanceof android.widget.FrameLayout.LayoutParams lp) {
+                lp.bottomMargin = dp(14 + 72);
+                floatingButtonContainer.setLayoutParams(lp);
+            }
+            if (floatingButton2Container != null && floatingButton2Container.getLayoutParams() instanceof android.widget.FrameLayout.LayoutParams lp2) {
+                lp2.bottomMargin = dp(14 + 60 + 8 + 72);
+                floatingButton2Container.setLayoutParams(lp2);
+            }
+        }
         updateStoriesVisibility(false);
         return fragmentView;
     }

@@ -97,11 +97,16 @@ public class ListAdapter extends AdapterWithDiffUtils {
             throw new RuntimeException("No type found for " + viewType);
         }
 
+        boolean noirCards = it.octogram.android.noir.config.NoirConfig.isIosRoundedSettingsEnabled();
+        int rowBg = noirCards ? android.graphics.Color.TRANSPARENT : Theme.getColor(Theme.key_windowBackgroundWhite);
+        boolean isCardRow = false;
+
         switch (type) {
             case CUSTOM:
             case TEXT_ICON:
                 view = new FrameLayout(context);
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(rowBg);
+                isCardRow = true;
                 break;
             case SHADOW:
                 view = new ShadowSectionCell(context);
@@ -110,24 +115,28 @@ public class ListAdapter extends AdapterWithDiffUtils {
             case HEADER:
             case HEADER_WITHOUT_STYLE:
                 view = new HeaderCell(context);
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(noirCards ? it.octogram.android.noir.theme.NoirThemeDefaults.AMOLED_BLACK : Theme.getColor(Theme.key_windowBackgroundWhite));
                 break;
             case SWITCH:
             case MAIN_PAGE_SWITCH:
                 view = new TextCheckCell(context);
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(rowBg);
+                isCardRow = type == PreferenceType.SWITCH;
                 break;
             case TEXT_DETAIL:
                 view = new TextDetailSettingsCell(context);
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(rowBg);
+                isCardRow = true;
                 break;
             case SLIDER:
                 view = new SliderCell(context);
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(rowBg);
+                isCardRow = true;
                 break;
             case LIST:
                 view = new TextSettingsCell(context, 21);
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(rowBg);
+                isCardRow = true;
                 break;
             case SLIDER_CHOOSE:
                 view = new SlideChooseView(context) {
@@ -146,7 +155,8 @@ public class ListAdapter extends AdapterWithDiffUtils {
                         return !fragment.isSelectingItems() && super.isSlidable();
                     }
                 };
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(rowBg);
+                isCardRow = true;
                 break;
             case FOOTER:
                 TextInfoPrivacyCell cell = new TextInfoPrivacyCell(context, 10);
@@ -155,11 +165,19 @@ public class ListAdapter extends AdapterWithDiffUtils {
                 cell.getTextView().setMovementMethod(null);
                 cell.getTextView().setPadding(0, dp(14), 0, dp(14));
                 view = cell;
-                view.setBackground(Theme.getThemedDrawable(context, R.drawable.greydivider_bottom, fragment.getThemedColor(Theme.key_windowBackgroundGrayShadow)));
+                if (noirCards) {
+                    view.setBackgroundColor(it.octogram.android.noir.theme.NoirThemeDefaults.AMOLED_BLACK);
+                } else {
+                    view.setBackground(Theme.getThemedDrawable(context, R.drawable.greydivider_bottom, fragment.getThemedColor(Theme.key_windowBackgroundGrayShadow)));
+                }
                 break;
             case FOOTER_INFORMATIVE:
                 view = new TextInfoPrivacyCell(context);
-                view.setBackground(Theme.getThemedDrawable(context, R.drawable.greydivider, fragment.getThemedColor(Theme.key_windowBackgroundGrayShadow)));
+                if (noirCards) {
+                    view.setBackgroundColor(it.octogram.android.noir.theme.NoirThemeDefaults.AMOLED_BLACK);
+                } else {
+                    view.setBackground(Theme.getThemedDrawable(context, R.drawable.greydivider, fragment.getThemedColor(Theme.key_windowBackgroundGrayShadow)));
+                }
                 break;
             case STICKER_HEADER:
                 LinearLayout layout = new LinearLayout(context);
@@ -172,22 +190,30 @@ public class ListAdapter extends AdapterWithDiffUtils {
                 checkBoxCell.getCheckBoxRound().setColor(Theme.key_switch2TrackChecked, Theme.key_radioBackground, Theme.key_checkboxCheck);
                 checkBoxCell.setEnabled(true);
                 view = checkBoxCell;
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(rowBg);
+                isCardRow = true;
                 break;
             case EXPANDABLE_ROWS:
             case EXPANDABLE_ROWS_CHILD:
                 view = new SwitchCell(context, fragment);
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(rowBg);
+                isCardRow = true;
                 break;
             case CUSTOM_AI_MODEL:
                 view = new CustomAIModelCell(context);
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(rowBg);
+                isCardRow = true;
                 break;
             default:
                 throw new RuntimeException("No view found for " + type);
         }
 
-        view.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, RecyclerView.LayoutParams.WRAP_CONTENT));
+        RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, RecyclerView.LayoutParams.WRAP_CONTENT);
+        if (noirCards && isCardRow) {
+            lp.leftMargin = dp(12);
+            lp.rightMargin = dp(12);
+        }
+        view.setLayoutParams(lp);
         return new RecyclerListView.Holder(view);
     }
 
@@ -215,7 +241,11 @@ public class ListAdapter extends AdapterWithDiffUtils {
 
                 break;
             case SHADOW:
-                holder.itemView.setBackground(Theme.getThemedDrawable(fragment.getContext(), R.drawable.greydivider, Theme.key_windowBackgroundGrayShadow));
+                if (it.octogram.android.noir.config.NoirConfig.isIosRoundedSettingsEnabled()) {
+                    holder.itemView.setBackgroundColor(it.octogram.android.noir.theme.NoirThemeDefaults.AMOLED_BLACK);
+                } else {
+                    holder.itemView.setBackground(Theme.getThemedDrawable(fragment.getContext(), R.drawable.greydivider, Theme.key_windowBackgroundGrayShadow));
+                }
                 break;
             case EMPTY_CELL:
             case HEADER: {

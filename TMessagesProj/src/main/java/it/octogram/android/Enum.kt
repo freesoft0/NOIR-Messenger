@@ -601,7 +601,8 @@ enum class InterfaceSwitchUI(val value: Int) {
     ONEUIOLD(1),
     ONEUINEW(2),
     GOOGLE(3),
-    GOOGLE_NEW(4)
+    GOOGLE_NEW(4),
+    IOS(5)
 }
 
 enum class InterfaceCheckboxUI(val value: Int) {

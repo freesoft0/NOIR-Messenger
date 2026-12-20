@@ -83,6 +83,14 @@ public class OctoMainSettingsUI implements PreferencesEntry, ChatAttachAlertDocu
                 .addContextMenuItem(new OctoPreferences.OctoContextMenuElement(R.drawable.msg_customize, getString(R.string.ImportReady), () -> openImportSettingsProcedure(fragment, context)))
                 .addContextMenuItem(new OctoPreferences.OctoContextMenuElement(R.drawable.msg_reset, getString(R.string.ResetSettings), () -> openResetSettingsProcedure(fragment, context)).asDanger())
                 .sticker(context, OctoConfig.STICKERS_PLACEHOLDER_PACK_NAME, StickerUi.MAIN_SETTINGS, true, getString(R.string.OctoMainSettingsHeader))
+                .category("NOIR Messenger", category -> {
+                    category.row(new TextIconRow.TextIconRowBuilder()
+                            .isBlue(true)
+                            .onClick(() -> fragment.presentFragment(new PreferencesFragment(new it.octogram.android.noir.ui.NoirAiSettingsUI())))
+                            .icon(R.drawable.aifeatures_solar)
+                            .title("NOIR AI & Design")
+                            .build());
+                })
                 .category(getString(R.string.Settings), category -> {
                     if (BuildConfig.DEBUG) {
                         category.row(new TextDetailRow.TextDetailRowBuilder()

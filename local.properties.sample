@@ -1,11 +1,17 @@
 ## This file must *NOT* be checked into Version Control Systems,
 # as it contains information specific to your local configuration.
 #
-# Location of the SDK. This is only used by Gradle.
-# For customization when using a Version Control System, please read the
-# header note.
-#Mon Oct 2 00:30:00 UTC 2023
+# Copy this file to local.properties and fill in your own values.
 
-sdk.dir=/home/octogram/Android/sdk
-MAPS_API_KEY=Abcdefgh:982735541
-sign.file=/home/octogram/keys/signing.properties
+sdk.dir=/path/to/Android/sdk
+
+# Your own Telegram API credentials from https://my.telegram.org
+# Leave blank only for UI/compile checks; real Telegram login requires your own values.
+TELEGRAM_APP_ID=0
+TELEGRAM_APP_HASH=
+
+# Optional Google Maps API key
+MAPS_API_KEY=
+
+# Optional release signing properties file
+# sign.file=/path/to/signing.properties

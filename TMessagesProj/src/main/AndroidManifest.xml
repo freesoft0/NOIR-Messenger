@@ -379,7 +379,7 @@
             <intent-filter tools:ignore="AppLinkUrlError">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:mimeType="vnd.android.cursor.item/vnd.it.octogram.android.android.profile"/>
+                <data android:mimeType="vnd.android.cursor.item/vnd.com.noir.messenger.android.profile"/>
             </intent-filter>
             <intent-filter android:autoVerify="true" tools:ignore="IntentFilterUniqueDataAttributes">
                 <action android:name="android.intent.action.VIEW"/>
@@ -425,8 +425,8 @@
             <intent-filter tools:ignore="AppLinkUrlError">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:mimeType="vnd.android.cursor.item/vnd.it.octogram.android.android.call"/>
-                <data android:mimeType="vnd.android.cursor.item/vnd.it.octogram.android.android.call.video"/>
+                <data android:mimeType="vnd.android.cursor.item/vnd.com.noir.messenger.android.call"/>
+                <data android:mimeType="vnd.android.cursor.item/vnd.com.noir.messenger.android.call.video"/>
             </intent-filter>
         </activity-alias>
         <activity

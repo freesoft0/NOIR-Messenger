@@ -132,7 +132,11 @@ public class OctoAppearanceUI implements PreferencesEntry {
                                     new PopupChoiceDialogOption()
                                             .setId(InterfaceSwitchUI.GOOGLE_NEW.getValue())
                                             .setItemSwitchIconUI(InterfaceSwitchUI.GOOGLE_NEW)
-                                            .setItemTitle(getString(R.string.ImproveInterfaceSwitchGoogleNew))
+                                            .setItemTitle(getString(R.string.ImproveInterfaceSwitchGoogleNew)),
+                                    new PopupChoiceDialogOption()
+                                            .setId(InterfaceSwitchUI.IOS.getValue())
+                                            .setItemSwitchIconUI(InterfaceSwitchUI.IOS)
+                                            .setItemTitle("iOS (NOIR)")
                             ))
                             .onSelected(() -> {
                                 reloadUI(fragment);

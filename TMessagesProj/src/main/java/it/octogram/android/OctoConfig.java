@@ -151,7 +151,7 @@ public class OctoConfig {
     public final ConfigProperty<Integer> actionBarTitleOption = newConfigProperty("actionBarTitleOption", ActionBarTitleOption.APP_NAME.getValue());
     public final ConfigProperty<String> actionBarCustomTitle = newConfigProperty("actionBarCustomTitle", "Home");
     public final ConfigProperty<Boolean> showUserIconsInChatsList = newConfigProperty("showUserIconsInChatsList", true);
-    public final ConfigProperty<Boolean> forceChatBlurEffect = newConfigProperty("forceChatBlurEffect", false);
+    public final ConfigProperty<Boolean> forceChatBlurEffect = newConfigProperty("forceChatBlurEffect", true);
     public final ConfigProperty<Integer> blurEffectStrength = newConfigProperty("blurEffectStrength", 155);
     public final ConfigProperty<Boolean> forcePacmanAnimation = newConfigProperty("forcePacmanAnimation", false);
     public final ConfigProperty<Boolean> formatTimeWithSeconds = newConfigProperty("formatTimeWithSeconds", false);
@@ -167,7 +167,7 @@ public class OctoConfig {
     public final ConfigProperty<Boolean> useSystemEmoji = newConfigProperty("useSystemEmoji", false);
     public final ConfigProperty<String> selectedEmojiPack = newConfigProperty("selectedEmojiPack", "default");
     public final ConfigProperty<Boolean> showSnowflakes = newConfigProperty("showSnowflakes", false);
-    public final ConfigProperty<Boolean> disableDividers = newConfigProperty("disableDividers", false);
+    public final ConfigProperty<Boolean> disableDividers = newConfigProperty("disableDividers", true);
     public final ConfigProperty<Integer> stickerShape = newConfigProperty("stickerShape", StickerShape.DEFAULT);
     public final ConfigProperty<Integer> drawerBackground = newConfigProperty("drawerBackground", DrawerBackgroundState.WALLPAPER.getValue());
     public final ConfigProperty<Boolean> drawerGradientBackground = newConfigProperty("drawerGradientBackground", true);
@@ -184,13 +184,13 @@ public class OctoConfig {
     public final ConfigProperty<Boolean> promptBeforeSendingGIFs = newConfigProperty("promptBeforeSendingGIFs", false);
     public final ConfigProperty<Boolean> promptBeforeSendingVoiceMessages = newConfigProperty("promptBeforeSendingVoiceMessages", false);
     public final ConfigProperty<Boolean> promptBeforeSendingVideoMessages = newConfigProperty("promptBeforeSendingVideoMessages", false);
-    public final ConfigProperty<Boolean> useBlurredContextMenu = newConfigProperty("useBlurredContextMenu", false);
+    public final ConfigProperty<Boolean> useBlurredContextMenu = newConfigProperty("useBlurredContextMenu", true);
     public final ConfigProperty<Boolean> md3ChatActions = newConfigProperty("md3ChatActions", false);
     public final ConfigProperty<Integer> inputBoxStyle = newConfigProperty("inputBoxStyle", 0);
 
     /*Folders*/
     public final ConfigProperty<Integer> tabMode = newConfigProperty("tabMode", TabMode.MIXED.getValue());
-    public final ConfigProperty<Integer> tabStyle = newConfigProperty("tabStyle", TabStyle.DEFAULT.getValue());
+    public final ConfigProperty<Integer> tabStyle = newConfigProperty("tabStyle", TabStyle.PILLS.getValue());
     public final ConfigProperty<Boolean> hideUnreadCounterOnFolder = newConfigProperty("hideUnreadCounterOnFolder", false);
     public final ConfigProperty<Boolean> showFoldersMessagesCounter = newConfigProperty("showFoldersMessagesCounter", false);
     public final ConfigProperty<Boolean> includeMutedChatsInCounter = newConfigProperty("includeMutedChatsInCounter", true);
@@ -234,12 +234,12 @@ public class OctoConfig {
     /*Experiments*/
     public final ConfigProperty<Boolean> experimentsEnabled = newConfigProperty("experimentsEnabled", false);
     public final ConfigProperty<Boolean> usePredictiveGestures = newConfigProperty("usePredictiveGestures", BuildConfig.BUILD_TYPE.equals("debug"));
-    public final ConfigProperty<Boolean> useFluentNavigationBar = newConfigProperty("useFluentNavigationBar", false);
-    public final ConfigProperty<Boolean> moreHapticFeedbacks = newConfigProperty("moreHapticFeedbacks", false);
-    public final ConfigProperty<Boolean> alternativeNavigation = newConfigProperty("alternativeNavigation", false);
-    public final ConfigProperty<Integer> navigationSmoothness = newConfigProperty("navigationSmoothness", 1000);
-    public final ConfigProperty<Integer> navigationBounceLevel = newConfigProperty("navigationBounceLevel", 0);
-    public final ConfigProperty<Boolean> animatedActionBar = newConfigProperty("animatedActionBar", false);
+    public final ConfigProperty<Boolean> useFluentNavigationBar = newConfigProperty("useFluentNavigationBar", true);
+    public final ConfigProperty<Boolean> moreHapticFeedbacks = newConfigProperty("moreHapticFeedbacks", true);
+    public final ConfigProperty<Boolean> alternativeNavigation = newConfigProperty("alternativeNavigation", true);
+    public final ConfigProperty<Integer> navigationSmoothness = newConfigProperty("navigationSmoothness", 600);
+    public final ConfigProperty<Integer> navigationBounceLevel = newConfigProperty("navigationBounceLevel", 20);
+    public final ConfigProperty<Boolean> animatedActionBar = newConfigProperty("animatedActionBar", true);
     public final ConfigProperty<Integer> useQualityPreset = newConfigProperty("useQualityPreset", QualityPreset.AUTO.getValue());
     public final ConfigProperty<Boolean> uploadBoost = newConfigProperty("uploadBoost", false);
     public final ConfigProperty<Boolean> downloadBoost = newConfigProperty("downloadBoost", false);
@@ -253,11 +253,11 @@ public class OctoConfig {
     public final ConfigProperty<Boolean> disableTelegramTabsStack = newConfigProperty("disableTelegramTabsStack", false);
     public final ConfigProperty<Boolean> useTranslationsArgsFix = newConfigProperty("useTranslationsArgsFix", true);
     public final ConfigProperty<Boolean> forceHideLockScreenPopup = newConfigProperty("forceHideLockScreenPopup", false);
-    public final ConfigProperty<Integer> uiTitleCenteredState = newConfigProperty("uiTitleCenteredState", ActionBarCenteredTitle.NEVER.getValue());
-    public final ConfigProperty<Integer> interfaceSwitchUI = newConfigProperty("interfaceSwitchUI", InterfaceSwitchUI.DEFAULT.getValue());
-    public final ConfigProperty<Integer> interfaceCheckboxUI = newConfigProperty("interfaceCheckboxUI", InterfaceCheckboxUI.DEFAULT.getValue());
-    public final ConfigProperty<Integer> interfaceSliderUI = newConfigProperty("interfaceSliderUI", InterfaceSliderUI.DEFAULT.getValue());
-    public final ConfigProperty<Integer> uiIconsType = newConfigProperty("uiIconsType", IconsUIType.DEFAULT.getValue());
+    public final ConfigProperty<Integer> uiTitleCenteredState = newConfigProperty("uiTitleCenteredState", ActionBarCenteredTitle.JUST_IN_SETTINGS.getValue());
+    public final ConfigProperty<Integer> interfaceSwitchUI = newConfigProperty("interfaceSwitchUI", InterfaceSwitchUI.IOS.getValue());
+    public final ConfigProperty<Integer> interfaceCheckboxUI = newConfigProperty("interfaceCheckboxUI", InterfaceCheckboxUI.ROUNDED.getValue());
+    public final ConfigProperty<Integer> interfaceSliderUI = newConfigProperty("interfaceSliderUI", InterfaceSliderUI.MODERN.getValue());
+    public final ConfigProperty<Integer> uiIconsType = newConfigProperty("uiIconsType", IconsUIType.SOLAR.getValue());
     public final ConfigProperty<Boolean> useSquaredFab = newConfigProperty("useSquaredFab", false);
     public final ConfigProperty<Boolean> hideOpenButtonChatsList = newConfigProperty("hideOpenButtonChatsList", false);
     public final ConfigProperty<Boolean> alwaysExpandBlockQuotes = newConfigProperty("alwaysExpandBlockQuotes", false);
@@ -790,7 +790,7 @@ public class OctoConfig {
             case "interfaceSliderUI" ->
                     isValidInRange(value, InterfaceSliderUI.DEFAULT.getValue(), InterfaceSliderUI.ANDROID.getValue());
             case "interfaceSwitchUI" ->
-                    isValidInRange(value, InterfaceSwitchUI.DEFAULT.getValue(), InterfaceSwitchUI.GOOGLE_NEW.getValue());
+                    isValidInRange(value, InterfaceSwitchUI.DEFAULT.getValue(), InterfaceSwitchUI.IOS.getValue());
             case "tabStyle" ->
                     isValidInRange(value, TabStyle.DEFAULT.getValue(), TabStyle.FULL.getValue());
             case "uiIconsType" ->

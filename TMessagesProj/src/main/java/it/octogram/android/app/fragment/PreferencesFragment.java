@@ -359,7 +359,8 @@ public class PreferencesFragment extends BaseFragment {
         listAdapter = new ListAdapter(PreferencesFragment.this);
 
         fragmentView = new FrameLayout(context);
-        fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundGray));
+        boolean noirCards = it.octogram.android.noir.config.NoirConfig.isIosRoundedSettingsEnabled();
+        fragmentView.setBackgroundColor(noirCards ? it.octogram.android.noir.theme.NoirThemeDefaults.AMOLED_BLACK : Theme.getColor(Theme.key_windowBackgroundGray));
         FrameLayout frameLayout = (FrameLayout) fragmentView;
 
         listView = new RecyclerListView(context);
@@ -370,6 +371,18 @@ public class PreferencesFragment extends BaseFragment {
 
         listView.setVerticalScrollBarEnabled(false);
         listView.setLayoutManager(linearLayoutManager);
+        listView.addItemDecoration(it.octogram.android.noir.ui.NoirRoundedCardHelper.createCardDecoration(pos -> {
+            if (pos < 0 || pos >= currentShownItems.size()) {
+                return false;
+            }
+            PreferenceType type = currentShownItems.get(pos).getType();
+            return type != PreferenceType.HEADER
+                    && type != PreferenceType.SHADOW
+                    && type != PreferenceType.FOOTER
+                    && type != PreferenceType.FOOTER_INFORMATIVE
+                    && type != PreferenceType.EMPTY_CELL
+                    && type != PreferenceType.STICKER_HEADER;
+        }));
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT));
         listView.setAdapter(listAdapter);
 

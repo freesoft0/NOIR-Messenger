@@ -2,8 +2,20 @@ import com.android.build.gradle.ProguardFiles
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.google.services)
     alias(libs.plugins.secrets.gradle.plugin)
+}
+
+def gsFile = file('google-services.json')
+if (gsFile.exists() && gsFile.text.contains("\"${APP_PACKAGE}\"")) {
+    apply plugin: 'com.google.gms.google-services'
+} else {
+    logger.lifecycle("Skipping google-services plugin: no google-services.json entry for ${APP_PACKAGE}")
+}
+
+secrets {
+    ignoreList.add("TELEGRAM_APP_ID")
+    ignoreList.add("TELEGRAM_APP_HASH")
+    ignoreList.add("MAPS_API_KEY")
 }
 
 dependencies {
@@ -27,6 +39,7 @@ def getProps(String propName) {
 android {
     namespace = 'org.telegram.messenger.regular'
     defaultConfig.applicationId = APP_PACKAGE
+    defaultConfig.manifestPlaceholders = [MAPS_API_KEY: (getProps("MAPS_API_KEY") ?: "")]
 
     packagingOptions {
         resources {
@@ -69,7 +82,6 @@ android {
             minifyEnabled = false
             shrinkResources = false
             multiDexEnabled = true
-            applicationIdSuffix ".beta"
         }
 
         pbeta {
@@ -108,7 +120,7 @@ android {
         variant.outputs.configureEach { output ->
             def abi = output.getFilter('ABI')
             if (abi == null) abi = 'universal'
-            outputFileName = "OctoGram-${defaultConfig.versionName}-${defaultConfig.versionCode}-${abi}.apk"
+            outputFileName = "NOIR-Messenger-${defaultConfig.versionName}-${defaultConfig.versionCode}-${abi}.apk"
             def abiVersionCode = project.ext.abiCodes.get(abi)
             if (abiVersionCode == null) abiVersionCode = 0
             output.versionCodeOverride = defaultConfig.versionCode * 10 + abiVersionCode
@@ -127,13 +139,18 @@ android {
         }
     }
 
+    def arm64Only = project.hasProperty("noirArm64Only") && project.property("noirArm64Only").toString().toBoolean()
     splits.abi {
         var isBuildingBundle = gradle.startParameter.taskNames.any { it.contains("bundle") } // Thanks to https://issuetracker.google.com/issues/402800800#comment16
-        enable = !isBuildingBundle
-        universalApk = true
+        enable = !isBuildingBundle && !arm64Only
+        universalApk = !arm64Only
 
         reset()
-        include 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        if (arm64Only) {
+            include 'arm64-v8a'
+        } else {
+            include 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        }
     }
 
     dependenciesInfo.includeInApk = false

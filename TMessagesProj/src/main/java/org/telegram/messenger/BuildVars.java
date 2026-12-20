@@ -30,14 +30,18 @@ public class BuildVars {
     public static String BUILD_VERSION_STRING = BuildConfig.BUILD_VERSION_STRING;
     public static int TELEGRAM_BUILD_VERSION = BuildConfig.TELEGRAM_BUILD_VERSION;
     public static String TELEGRAM_VERSION_STRING = BuildConfig.TELEGRAM_VERSION_STRING;
-    public static int APP_ID = 14565251;
-    public static String APP_HASH = "9952ccf3124c8fa7835d9b8e091dfb4a";
+    public static int APP_ID = BuildConfig.TELEGRAM_APP_ID;
+    public static String APP_HASH = BuildConfig.TELEGRAM_APP_HASH;
+
+    public static boolean hasTelegramApiCredentials() {
+        return APP_ID > 0 && APP_HASH != null && !APP_HASH.trim().isEmpty();
+    }
 
     // SafetyNet key for Google Identity SDK, set it to empty to disable
     public static String SAFETYNET_KEY = "";
-    public static String PLAYSTORE_APP_URL = "https://play.google.com/store/apps/details?id=it.octogram.android";
+    public static String PLAYSTORE_APP_URL = "https://play.google.com/store/apps/details?id=com.noir.messenger";
     public static String HUAWEI_STORE_URL = "https://appgallery.huawei.com/app/C101184875";
-    public static String GOOGLE_AUTH_CLIENT_ID = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
+    public static String GOOGLE_AUTH_CLIENT_ID = "";
 
     public static String HUAWEI_APP_ID = "0";
 
@@ -86,7 +90,7 @@ public class BuildVars {
 
     public static boolean isStandaloneApp() {
         if (standaloneApp == null) {
-            standaloneApp = ApplicationLoader.applicationContext != null && "it.octogram.android".equals(ApplicationLoader.applicationContext.getPackageName());
+            standaloneApp = ApplicationLoader.applicationContext != null && "com.noir.messenger".equals(ApplicationLoader.applicationContext.getPackageName());
         }
         return standaloneApp;
     }
@@ -94,7 +98,7 @@ public class BuildVars {
     private static Boolean betaApp;
     public static boolean isBetaApp() {
         if (betaApp == null) {
-            betaApp = (ApplicationLoader.applicationContext != null && "it.octogram.android.beta".equals(ApplicationLoader.applicationContext.getPackageName())) || BuildConfig.BUILD_VERSION_STRING.toLowerCase().contains("beta");
+            betaApp = (ApplicationLoader.applicationContext != null && "com.noir.messenger.beta".equals(ApplicationLoader.applicationContext.getPackageName())) || BuildConfig.BUILD_VERSION_STRING.toLowerCase().contains("beta");
         }
         return betaApp;
     }

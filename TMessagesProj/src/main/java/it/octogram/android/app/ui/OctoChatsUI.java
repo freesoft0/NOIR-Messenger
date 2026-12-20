@@ -100,6 +100,12 @@ public class OctoChatsUI implements PreferencesEntry {
                             .icon(R.drawable.cup_star_solar)
                             .title(getString(R.string.AiFeatures_Brief))
                             .build());
+                    category.row(new TextIconRow.TextIconRowBuilder()
+                            .isBlue(true)
+                            .onClick(() -> fragment.presentFragment(new PreferencesFragment(new it.octogram.android.noir.ui.NoirAiSettingsUI())))
+                            .icon(R.drawable.aifeatures_solar)
+                            .title("NOIR AI Backend")
+                            .build());
                 })
                 .category(getString(R.string.HeaderHeader), category -> {
                     category.row(new CustomCellRow.CustomCellRowBuilder()

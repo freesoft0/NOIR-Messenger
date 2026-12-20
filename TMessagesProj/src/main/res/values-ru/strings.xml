@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">OctoGram</string>
-    <string name="AppNameBeta">OctoGram Beta</string>
+    <string name="AppName">NOIR Messenger</string>
+    <string name="AppNameBeta">NOIR Messenger Beta</string>
     <string name="LanguageName">Русский</string>
     <string name="English">Английский</string>
     <string name="LanguageNameInEnglish">Russian</string>
